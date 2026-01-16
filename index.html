@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protocolo de Seguridad - Alianza Educativa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #008DB3 0%, #385988 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 15px;
+            min-height: 100vh;
+        }
+        
+        .poster {
+            max-width: 1500px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #385988 0%, #008DB3 100%);
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2em;
+            letter-spacing: 1px;
+        }
+        
+        .content {
+            padding: 30px 35px;
+            background: #f5f7fa;
+        }
+        
+        .section {
+            margin-bottom: 25px;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        
+        .section-header {
+            background: linear-gradient(135deg, #63D58b 0%, #008DB3 100%);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .section-number {
+            background: white;
+            color: #008DB3;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        
+        .section-title {
+            flex: 1;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+        
+        .section-icon {
+            font-size: 2em;
+        }
+        
+        .section-content {
+            padding: 20px;
+        }
+        
+        .box {
+            background: linear-gradient(135deg, #e8f8f0 0%, #f0f9f4 100%);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 12px 0;
+            border-left: 4px solid #63D58b;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .box-title {
+            font-size: 1.1em;
+            color: #008DB3;
+            margin-bottom: 10px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .box-content {
+            color: #2d3748;
+            line-height: 1.6;
+        }
+        
+        .item {
+            padding: 8px 0 8px 22px;
+            position: relative;
+            line-height: 1.5;
+            color: #2d3748;
+            font-size: 0.95em;
+        }
+        
+        .item::before {
+            content: "●";
+            position: absolute;
+            left: 0;
+            color: #63D58b;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        .item strong {
+            color: #008DB3;
+        }
+        
+        .alert-box {
+            background: linear-gradient(135deg, #fff5e6 0%, #ffe8cc 100%);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 12px 0;
+            border-left: 4px solid #F68D2E;
+            color: #2d3748;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .info-box {
+            background: linear-gradient(135deg, #e6f7ff 0%, #cceeff 100%);
+            color: #2d3748;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 12px 0;
+            border-left: 4px solid #008DB3;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 12px;
+        }
+        
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 12px;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            background: linear-gradient(135deg, #008DB3 0%, #385988 100%);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+            margin: 4px 4px 4px 0;
+            box-shadow: 0 2px 6px rgba(0, 141, 179, 0.3);
+        }
+        
+        .grid-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin-top: 12px;
+        }
+        
+        .step-card {
+            background: white;
+            border: 2px solid #e8f4f8;
+            border-left: 5px solid #008DB3;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .step-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+            border-left-color: #63D58b;
+        }
+        
+        .step-number {
+            background: linear-gradient(135deg, #008DB3 0%, #63D58b 100%);
+            color: white;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 12px;
+            box-shadow: 0 3px 8px rgba(0, 141, 179, 0.3);
+        }
+        
+        .step-title {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #008DB3;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+        
+        .step-description {
+            color: #2d3748;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #969798 0%, #808080 100%);
+            color: white;
+            padding: 18px 25px;
+            text-align: center;
+        }
+        
+        .footer-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .footer-content {
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+        
+        .footer-steps {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+        
+        .footer-item {
+            background: rgba(255,255,255,0.2);
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 0.85em;
+        }
+        
+        @media (max-width: 968px) {
+            .grid-2, .grid-3, .grid-steps {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="poster">
+        <div class="header">
+            <h1>PROTOCOLO DE SEGURIDAD - ALIANZA EDUCATIVA</h1>
+        </div>
+        
+        <div class="content">
+            <!-- Sección 1 -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-number">1</div>
+                    <div class="section-title">Colaboradores del Colegio</div>
+                    <div class="section-icon">🧑‍🏫</div>
+                </div>
+                <div class="section-content">
+                    <div class="alert-box">
+                        <strong>⚠️ REGISTRO OBLIGATORIO - SIN EXCEPCIONES:</strong><br>
+                        Todos los colaboradores (directivos, bienestar, docentes, administrativos) deben registrar ingreso y salida en el sistema biométrico.
+                    </div>
+                    
+                    <div class="box">
+                        <div class="box-title">💡 El líder administrativo</div>
+                        <div class="box-content">
+                            Debe solicitar por única vez que se incluya en la base de datos del sistema biométrico.
+                        </div>
+                    </div>
+                    
+                    <div class="box">
+                        <div class="box-title">📝 Nota importante</div>
+                        <div class="box-content">
+                            Si no hay biométrico o falla, usar planilla física F-DSA-39.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección 2 -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-number">2</div>
+                    <div class="section-title">Altas y Bajas de Personal</div>
+                    <div class="section-icon">👥</div>
+                </div>
+                <div class="section-content">
+                    <div class="grid-2">
+                        <div class="box">
+                            <div class="box-title">🟢 Ingreso de Colaborador Nuevo</div>
+                            <div class="item"><strong>Talento Humano</strong> notifica con mínimo <strong>24 horas</strong> de anticipación.</div>
+                            <div class="item">Líder administrativo informa a vigilancia.</div>
+                            <div class="item">Entregar escarapela/autorización provisional mientras llega el carné.</div>
+                            <div class="item">Carné institucional: máximo <strong>15 días hábiles</strong>.</div>
+                            <div class="item">Incluir en sistema biométrico y explicar uso obligatorio.</div>
+                        </div>
+                        
+                        <div class="box">
+                            <div class="box-title">🔴 Retiro de Colaborador</div>
+                            <div class="item">Solicitar devolución del carné y enviarlo a Talento Humano.</div>
+                            <div class="item">Avisar a vigilancia: <strong>NO PERMITIR INGRESO</strong> después del retiro.</div>
+                            <div class="item">Retirar del sistema biométrico.</div>
+                            <div class="alert-box" style="margin-top: 10px;">
+                                <strong>⚠️ Excepción:</strong> Solo ingresa con autorización directiva u orden de oficina central.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección 3 -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-number">3</div>
+                    <div class="section-title">Practicantes Universitarios</div>
+                    <div class="section-icon">🎓</div>
+                </div>
+                <div class="section-content">
+                    <div class="alert-box">
+                        <strong>⚠️ Requisito fundamental:</strong> Solo estudiantes de universidades con <strong>convenio vigente</strong> con Alianza Educativa.
+                    </div>
+                    
+                    <div class="box">
+                        <div class="box-title">✅ Requisitos para Ingresar</div>
+                        <div class="item">Avalados por <strong>Talento Humano + Dirección Académica</strong>.</div>
+                        <div class="item">Presentar <strong>carta de la universidad</strong> con: nombres, ID, programa, fechas, tutor.</div>
+                        <div class="item">Portar <strong>carné universitario</strong> durante permanencia.</div>
+                        <div class="item">Registrar en biométrico al inicio y retirar al finalizar práctica.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección 4 -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-number">4</div>
+                    <div class="section-title">Empresas Externas Permanentes</div>
+                    <div class="section-icon">🛡️</div>
+                </div>
+                <div class="section-content">
+                    <div style="margin-bottom: 12px;">
+                        <span class="badge">VIGILANCIA</span>
+                        <span class="badge">SERVICIOS GENERALES</span>
+                        <span class="badge">COMEDOR (PAE)</span>
+                    </div>
+                    
+                    <div class="grid-2">
+                        <div class="box">
+                            <div class="box-title">📧 Control por Listados</div>
+                            <div class="item">La empresa notifica por <strong>correo electrónico</strong> al líder administrativo el personal asignado.</div>
+                            <div class="item">Líder administrativo informa a vigilancia quiénes están autorizados.</div>
+                        </div>
+                        
+                        <div class="box">
+                            <div class="box-title">🔄 Novedades</div>
+                            <div class="item">Cualquier novedad (ingreso/retiro/cambio/reemplazo) se reporta por correo.</div>
+                            <div class="item">Identificarse con <strong>carné de la empresa</strong>; si no lo tiene: tarjeta "INVITADO".</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección 5 -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-number">5</div>
+                    <div class="section-title">Personal de Alianza que Visita Colegios</div>
+                    <div class="section-icon">🏫</div>
+                </div>
+                <div class="section-content">
+                    <div class="info-box">
+                        Aplica para personal de <strong>oficina central</strong> y <strong>otros colegios de Alianza</strong>.
+                    </div>
+                    
+                    <div class="grid-3">
+                        <div class="box">
+                            <div class="box-title">🆔 Identificación</div>
+                            <div class="box-content">
+                                Identificarse con <strong>carné institucional</strong>.
+                            </div>
+                        </div>
+                        
+                        <div class="box">
+                            <div class="box-title">📝 Registro</div>
+                            <div class="box-content">
+                                Registrar ingreso y salida en el <strong>biométrico del colegio</strong>.
+                            </div>
+                        </div>
+                        
+                        <div class="box">
+                            <div class="box-title">⚠️ Sin carné</div>
+                            <div class="box-content">
+                                Diligenciar <strong>F-SGSST-12</strong> y seguir ruta de visitante externo.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="box">
+                        <div class="box-title">💡 Recomendación</div>
+                        <div class="box-content">
+                            Usar chaleco institucional en las visitas a colegios.
+                        </div>
+                    </div>
+                    
+                    <div class="box">
+                        <div class="box-title">🚗 Ingreso por parqueadero</div>
+                        <div class="box-content">
+                            Si ingresa en vehículo, motocicleta o bicicleta, aplica el mismo procedimiento.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección 6 -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-number">6</div>
+                    <div class="section-title">Visitantes Externos</div>
+                    <div class="section-icon">👤</div>
+                </div>
+                <div class="section-content">
+                    <div class="box-title" style="margin-bottom: 15px;">📋 Procedimiento Paso a Paso</div>
+                    
+                    <div class="grid-steps">
+                        <div class="step-card">
+                            <div class="step-number">1</div>
+                            <div class="step-title">Diligenciar formato</div>
+                            <div class="step-description">Completar F-SGSST-12 (permanece en garita de vigilancia).</div>
+                        </div>
+                        
+                        <div class="step-card">
+                            <div class="step-number">2</div>
+                            <div class="step-title">Anunciar visita</div>
+                            <div class="step-description">Guarda de seguridad anuncia al contacto del colegio.</div>
+                        </div>
+                        
+                        <div class="step-card">
+                            <div class="step-number">3</div>
+                            <div class="step-title">Recepción en puerta</div>
+                            <div class="step-description">El visitante no entra solo, debe ser recibido en la puerta.</div>
+                        </div>
+                        
+                        <div class="step-card">
+                            <div class="step-number">4</div>
+                            <div class="step-title">Identificación visible</div>
+                            <div class="step-description">Portar carné VISITANTE en lugar visible durante la estancia.</div>
+                        </div>
+                        
+                        <div class="step-card">
+                            <div class="step-number">5</div>
+                            <div class="step-title">Documento en garantía</div>
+                            <div class="step-description">Dejar documento de respaldo (NO cédula ni licencia de conducción).</div>
+                        </div>
+                        
+                        <div class="step-card">
+                            <div class="step-number">6</div>
+                            <div class="step-title">Registro de equipos</div>
+                            <div class="step-description">Registrar equipos, herramientas e insumos en minuta de vigilancia.</div>
+                        </div>
+                        
+                        <div class="step-card">
+                            <div class="step-number">7</div>
+                            <div class="step-title">Procedimiento de salida</div>
+                            <div class="step-description">Acompañar a la puerta + registrar hora de salida + revisar maletas.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección 7 -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-number">7</div>
+                    <div class="section-title">Contratistas</div>
+                    <div class="section-icon">🔧</div>
+                </div>
+                <div class="section-content">
+                    <div class="info-box">
+                        Aplica para: mantenimiento, proveedores de servicios públicos, RedP.
+                    </div>
+                    
+                    <div class="alert-box">
+                        <strong>⚠️ CONTRATISTAS DE OFICINA CENTRAL - Requisito Adicional</strong>
+                    </div>
+                    
+                    <div class="grid-2">
+                        <div class="box">
+                            <div class="box-title">📧 Antes de Ingresar (48 horas)</div>
+                            <div class="item">Enviar <strong>con 48 horas de anticipación:</strong> planilla de seguridad social + copia de cédula.</div>
+                            <div class="item">Correo: <strong>seguridadysaludeneltrabajo@alianzaeducativa.edu.co</strong></div>
+                            <div class="item">SST revisa y autoriza (o no) por escrito el ingreso.</div>
+                        </div>
+                        
+                        <div class="box">
+                            <div class="box-title">🚨 Emergencias y Excepciones</div>
+                            <div class="item">Para emergencias: contratar personal con documentos aprobados.</div>
+                            <div class="item">Servicios públicos/RedP: exigir <strong>carné de ARL</strong>.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección 8 -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-number">8</div>
+                    <div class="section-title">Eventos Masivos</div>
+                    <div class="section-icon">🎉</div>
+                </div>
+                <div class="section-content">
+                    <div style="margin-bottom: 12px;">
+                        <span class="badge">REUNIONES DE PADRES</span>
+                        <span class="badge">ENTREGA DE BOLETINES</span>
+                        <span class="badge">FESTIVALES</span>
+                        <span class="badge">SEMANA INSTITUCIONAL</span>
+                    </div>
+                    
+                    <div class="grid-2">
+                        <div class="box">
+                            <div class="box-title">📱 Registro Previo</div>
+                            <div class="item">Realizar <strong>formulario web</strong> para confirmar asistencia con anticipación.</div>
+                            <div class="item">Alternativa: usar <strong>agenda del estudiante</strong> si no hay acceso al formulario.</div>
+                            <div class="item">Día del evento: <strong>código QR</strong> para registrar no confirmados.</div>
+                        </div>
+                        
+                        <div class="box">
+                            <div class="box-title">🔐 Control del Día</div>
+                            <div class="item">Logística con docentes y administrativos: <strong>mesas por curso</strong>.</div>
+                            <div class="item">Identificación rápida: <strong>manillas de colores</strong> en la mano.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="alert-box">
+                        <strong>📌 Excepción:</strong> Para puestos de votación o pruebas SABER 11°, la logística está a cargo de Registraduría o ICFES.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-title">🛡️ PROTECCIÓN DE NIÑOS, NIÑAS Y ADOLESCENTES</div>
+            <div class="footer-content">
+                <strong>Compromiso obligatorio para visitantes externos:</strong>
+                <div class="footer-steps">
+                    <span class="footer-item">① Leer compromiso en la entrada</span>
+                    <span class="footer-item">② Escanear código QR (política completa)</span>
+                    <span class="footer-item">③ Firmar F-SGSST-12 confirmando lectura y aceptación</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
